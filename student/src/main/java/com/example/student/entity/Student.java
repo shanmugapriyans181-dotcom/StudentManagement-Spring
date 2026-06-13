@@ -15,13 +15,19 @@ public class Student {
     private Long id;
 
     private String name;
+
     private String department;
+
     private double marks;
 
     public Student() {
     }
 
-    public Student(Long id, String name, String department, double marks) {
+    public Student(Long id,
+                   String name,
+                   String department,
+                   double marks) {
+
         this.id = id;
         this.name = name;
         this.department = department;
@@ -44,19 +50,21 @@ public class Student {
         this.name = name;
     }
 
-	public String getDepartment() {
-		return department;
-	}
+    public String getDepartment() {
+        return department;
+    }
 
-	public void setDepartment(String department) {
-		this.department = department;
-	}
+    public void setDepartment(
+            String department) {
 
-	public double getMarks() {
-		return marks;
-	}
+        this.department = department;
+    }
 
-	public void setMarks(double marks) {
-		this.marks = marks;
-	}
+    public double getMarks() {
+        return marks;
+    }
+
+    public void setMarks(double marks) {
+        this.marks = marks;
+    }
 }

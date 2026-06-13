@@ -14,6 +14,7 @@ public class StudentController {
     @Autowired
     private StudentService service;
 
+    // Display all students
     @GetMapping("/")
     public String viewHomePage(Model model) {
 
@@ -23,6 +24,7 @@ public class StudentController {
         return "index";
     }
 
+    // Show Add Student Form
     @GetMapping("/add")
     public String showAddForm(Model model) {
 
@@ -32,6 +34,7 @@ public class StudentController {
         return "new_student";
     }
 
+    // Save Student
     @PostMapping("/save")
     public String saveStudent(
             @ModelAttribute("student") Student student) {
@@ -41,17 +44,23 @@ public class StudentController {
         return "redirect:/";
     }
 
+    // Show Edit Form
     @GetMapping("/edit/{id}")
-    public String showEditForm(@PathVariable Long id,
-                               Model model) {
+    public String showEditForm(
+            @PathVariable Long id,
+            Model model) {
 
-        Student student = service.getStudentById(id);
+        Student student =
+                service.getStudentById(id);
 
-        model.addAttribute("student", student);
+        model.addAttribute(
+                "student",
+                student);
 
         return "update_student";
     }
 
+    // Update Student
     @PostMapping("/update")
     public String updateStudent(
             @ModelAttribute Student student) {
@@ -61,6 +70,7 @@ public class StudentController {
         return "redirect:/";
     }
 
+    // Delete Student
     @GetMapping("/delete/{id}")
     public String deleteStudent(
             @PathVariable Long id) {

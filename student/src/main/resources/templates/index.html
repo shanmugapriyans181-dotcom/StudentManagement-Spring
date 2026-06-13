@@ -1,52 +1,149 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
 <meta charset="UTF-8">
-<title>Student Management</title>
+<title>Student Management System</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:30px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+h1{
+    color:#333;
+}
+
+.add-btn{
+    background:#28a745;
+    color:white;
+    padding:12px 20px;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+.add-btn:hover{
+    background:#218838;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+th{
+    background:#007bff;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#f1f1f1;
+}
+
+.edit-btn{
+    background:#ffc107;
+    color:black;
+    padding:8px 12px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+.delete-btn{
+    background:#dc3545;
+    color:white;
+    padding:8px 12px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+.edit-btn:hover{
+    background:#e0a800;
+}
+
+.delete-btn:hover{
+    background:#c82333;
+}
+
+</style>
+
 </head>
 
 <body>
 
-<h1>Student Management System</h1>
+<div class="container">
 
-<a href="/add">ADD Student</a>
+    <div class="header">
+        <h1>🎓 Student Management System</h1>
 
-<br><br>
+        <a href="/add" class="add-btn">
+            + Add Student
+        </a>
+    </div>
 
-<table border="1">
+    <table>
 
-<tr>
-<th>ID</th>
-<th>Name</th>
-<th>Department</th>
-<th>Marks</th>
-<th>Action</th>
-</tr>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Marks</th>
+            <th>Actions</th>
+        </tr>
 
-<tr th:each="student : ${students}">
+        <tr th:each="student : ${students}">
 
-<td th:text="${student.id}"></td>
-<td th:text="${student.name}"></td>
-<td th:text="${student.department}"></td>
-<td th:text="${student.marks}"></td>
+            <td th:text="${student.id}"></td>
 
-<td>
+            <td th:text="${student.name}"></td>
 
-<a th:href="@{/showFormForUpdate/{id}(id=${student.id})}">
-	    Edit
-</a>
+            <td th:text="${student.department}"></td>
 
-|
+            <td th:text="${student.marks}"></td>
 
-<a th:href="@{/delete/{id}(id=${student.id})}">
-Delete
-</a>
+            <td>
 
-</td>
+                <a class="edit-btn"
+                   th:href="@{/edit/{id}(id=${student.id})}">
+                    Edit
+                </a>
 
-</tr>
+                <a class="delete-btn"
+                   th:href="@{/delete/{id}(id=${student.id})}"
+                   onclick="return confirm('Delete this student?')">
+                    Delete
+                </a>
 
-</table>
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
 
 </body>
-</html>
